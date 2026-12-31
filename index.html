@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Philip Andrei D. Teves | Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&display=swap"
+        rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -26,19 +30,68 @@
         }
     </script>
     <style>
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
+
         .hero-bg {
             background: linear-gradient(135deg, #020617 0%, #0c4a6e 100%);
         }
+
         .project-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
         }
+
         .project-card {
             transition: all 0.3s ease;
         }
+
+        /* Secret letter modal */
+        .letter-font {
+            font-family: 'Lora', Georgia, serif;
+        }
+
+        .signature-font {
+            font-family: 'Caveat', 'Lora', cursive;
+        }
+
+        .letter-paper {
+            background:
+                radial-gradient(circle at top right, rgba(244, 63, 94, 0.06), transparent 45%),
+                linear-gradient(180deg, #fdfaf4 0%, #f7f0e4 100%);
+        }
+
+        #secret-letter-modal {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #secret-letter-modal.is-open {
+            opacity: 1;
+        }
+
+        #secret-letter-card {
+            transform: translateY(20px) scale(0.96);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+
+        #secret-letter-modal.is-open #secret-letter-card {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        #secret-letter-btn {
+            transition: all 0.3s ease;
+        }
+
+        #secret-letter-btn:hover {
+            transform: scale(1.08);
+        }
     </style>
 </head>
+
 <body class="bg-slate-950 text-slate-300 antialiased font-sans selection:bg-brand-500 selection:text-white">
 
     <!-- Navigation -->
@@ -65,19 +118,28 @@
                     Information Systems Undergraduate
                 </p>
                 <p class="text-lg text-slate-300 max-w-2xl leading-relaxed mx-auto md:mx-0">
-                    Passionate about database design, system development, and business process analysis. I build data-driven applications and AI-powered solutions that make a real impact.
+                    Passionate about database design, system development, and business process analysis. I build
+                    data-driven applications and AI-powered solutions that make a real impact.
                 </p>
-                <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=philipteves2004@gmail.com" target="_blank" class="bg-brand-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-brand-400 transition shadow-lg shadow-brand-500/30 flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-4 justify-center md:justify-start pt-4">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=philipteves2004@gmail.com" target="_blank"
+                        class="bg-brand-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-brand-400 transition shadow-lg shadow-brand-500/30 flex items-center gap-2">
                         <i class="fas fa-envelope"></i> Contact Me
                     </a>
-                    <a href="https://www.linkedin.com/in/philipt38" target="_blank" class="bg-transparent border-2 border-slate-600 text-white px-6 py-3 rounded-full font-semibold hover:border-slate-400 hover:bg-slate-800 transition flex items-center gap-2">
+                    <!-- Subtle secret button that opens the letter modal -->
+                    <button id="secret-letter-btn" type="button" aria-label="Open secret letter" title="..."
+                        class="w-10 h-10 rounded-full bg-slate-900/40 border border-slate-700/50 text-slate-400/70 opacity-45 hover:opacity-100 hover:text-rose-300 hover:border-rose-400/50 hover:bg-rose-500/10 hover:shadow-[0_0_20px_rgba(244,63,94,0.22)] flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-400/40">
+                        <i class="fas fa-envelope-open-text text-sm"></i>
+                    </button>
+                    <a href="https://www.linkedin.com/in/philipt38" target="_blank"
+                        class="bg-transparent border-2 border-slate-600 text-white px-6 py-3 rounded-full font-semibold hover:border-slate-400 hover:bg-slate-800 transition flex items-center gap-2">
                         <i class="fab fa-linkedin"></i> LinkedIn
                     </a>
                 </div>
             </div>
             <!-- Avatar with Photo -->
-            <div class="w-64 h-64 md:w-80 md:h-80 bg-slate-800 rounded-full border-4 border-brand-500/30 flex items-center justify-center shadow-[0_0_40px_rgba(14,165,233,0.3)] overflow-hidden relative shrink-0">
+            <div
+                class="w-64 h-64 md:w-80 md:h-80 bg-slate-800 rounded-full border-4 border-brand-500/30 flex items-center justify-center shadow-[0_0_40px_rgba(14,165,233,0.3)] overflow-hidden relative shrink-0">
                 <img src="./profile.jpg" alt="Philip Andrei D. Teves" class="w-full h-full object-cover">
             </div>
         </div>
@@ -89,82 +151,113 @@
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Featured Projects & Achievements</h2>
                 <div class="h-1 w-24 bg-brand-500 mx-auto rounded"></div>
-                <p class="mt-6 text-slate-400 max-w-2xl mx-auto">A showcase of my award-winning hackathon projects and software engineering experience.</p>
+                <p class="mt-6 text-slate-400 max-w-2xl mx-auto">A showcase of my award-winning hackathon projects and
+                    software engineering experience.</p>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
                 <!-- Project 1 -->
                 <div class="project-card bg-slate-900 rounded-2xl border border-yellow-500/30 overflow-hidden relative">
-                    <div class="absolute top-0 right-0 bg-yellow-500/10 border-b border-l border-yellow-500/30 text-yellow-500 text-xs font-bold px-3 py-1 rounded-bl-lg">
+                    <div
+                        class="absolute top-0 right-0 bg-yellow-500/10 border-b border-l border-yellow-500/30 text-yellow-500 text-xs font-bold px-3 py-1 rounded-bl-lg">
                         <i class="fas fa-trophy mr-1"></i> Philippines Champion
                     </div>
                     <div class="p-8">
                         <div class="text-brand-400 text-sm font-semibold mb-2">Microsoft AI4A Hackathon 2026</div>
                         <h3 class="text-2xl font-bold text-white mb-4">SMARTCANE+ Vision</h3>
                         <p class="text-slate-400 mb-6 leading-relaxed">
-                            An AI-powered assistive navigation system using computer vision to detect head-level and body-level obstacles that traditional white canes cannot detect. Provides real-time voice guidance to visually impaired users.
+                            An AI-powered assistive navigation system using computer vision to detect head-level and
+                            body-level obstacles that traditional white canes cannot detect. Provides real-time voice
+                            guidance to visually impaired users.
                         </p>
                         <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Computer Vision</span>
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">AI</span>
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Accessibility</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Computer
+                                Vision</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">AI</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Accessibility</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
                 <div class="project-card bg-slate-900 rounded-2xl border border-blue-500/30 overflow-hidden relative">
-                    <div class="absolute top-0 right-0 bg-blue-500/10 border-b border-l border-blue-500/30 text-blue-400 text-xs font-bold px-3 py-1 rounded-bl-lg">
+                    <div
+                        class="absolute top-0 right-0 bg-blue-500/10 border-b border-l border-blue-500/30 text-blue-400 text-xs font-bold px-3 py-1 rounded-bl-lg">
                         <i class="fas fa-medal mr-1"></i> 1st Place (Openhouse Undergrad)
                     </div>
                     <div class="p-8">
                         <div class="text-brand-400 text-sm font-semibold mb-2">iACADEMY Hackamere</div>
                         <h3 class="text-2xl font-bold text-white mb-4">Meditrack</h3>
                         <p class="text-slate-400 mb-6 leading-relaxed">
-                            A Barangay Health Dashboard system designed for monitoring medicine availability, health services, and illness trends. Focused on real-time data and accessibility to improve local health services.
+                            A Barangay Health Dashboard system designed for monitoring medicine availability, health
+                            services, and illness trends. Focused on real-time data and accessibility to improve local
+                            health services.
                         </p>
                         <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Dashboard Dev</span>
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Data Analytics</span>
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Healthcare</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Dashboard
+                                Dev</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Data
+                                Analytics</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Healthcare</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
                 <div class="project-card bg-slate-900 rounded-2xl border border-green-500/30 overflow-hidden relative">
-                    <div class="absolute top-0 right-0 bg-green-500/10 border-b border-l border-green-500/30 text-green-400 text-xs font-bold px-3 py-1 rounded-bl-lg">
+                    <div
+                        class="absolute top-0 right-0 bg-green-500/10 border-b border-l border-green-500/30 text-green-400 text-xs font-bold px-3 py-1 rounded-bl-lg">
                         <i class="fas fa-seedling mr-1"></i> Startup Incubation
                     </div>
                     <div class="p-8">
                         <div class="text-brand-400 text-sm font-semibold mb-2">Philtech InnovaThon 2026</div>
                         <h3 class="text-2xl font-bold text-white mb-4">UGNAI</h3>
                         <p class="text-slate-400 mb-6 leading-relaxed">
-                            An AI-driven e-commerce platform connecting consumers and SMEs directly to local manufacturers and farmers. Features order pooling and optimized delivery for sustainable and accessible local products.
+                            An AI-driven e-commerce platform connecting consumers and SMEs directly to local
+                            manufacturers and farmers. Features order pooling and optimized delivery for sustainable and
+                            accessible local products.
                         </p>
                         <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">E-Commerce</span>
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Logistics AI</span>
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">SME Support</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">E-Commerce</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Logistics
+                                AI</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">SME
+                                Support</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 4 -->
                 <div class="project-card bg-slate-900 rounded-2xl border border-yellow-500/30 overflow-hidden relative">
-                    <div class="absolute top-0 right-0 bg-yellow-500/10 border-b border-l border-yellow-500/30 text-yellow-500 text-xs font-bold px-3 py-1 rounded-bl-lg">
+                    <div
+                        class="absolute top-0 right-0 bg-yellow-500/10 border-b border-l border-yellow-500/30 text-yellow-500 text-xs font-bold px-3 py-1 rounded-bl-lg">
                         <i class="fas fa-trophy mr-1"></i> Champion
                     </div>
                     <div class="p-8">
                         <div class="text-brand-400 text-sm font-semibold mb-2">CSB AIM Hack to Innovate 2025</div>
                         <h3 class="text-2xl font-bold text-white mb-4">Tech Tree</h3>
                         <p class="text-slate-400 mb-6 leading-relaxed">
-                            A digital platform incentivizing proper recycling of small electronics and batteries via tree-planting rewards. Integrated with barcode tracking, geolocation, and a 7-Eleven redeemable reward system.
+                            A digital platform incentivizing proper recycling of small electronics and batteries via
+                            tree-planting rewards. Integrated with barcode tracking, geolocation, and a 7-Eleven
+                            redeemable reward system.
                         </p>
                         <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Mobile/Web App</span>
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Geolocation</span>
-                            <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Sustainability</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Mobile/Web
+                                App</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Geolocation</span>
+                            <span
+                                class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-bold border border-slate-700">Sustainability</span>
                         </div>
                     </div>
                 </div>
@@ -172,15 +265,19 @@
 
             <!-- Other Projects -->
             <div class="mt-8 grid md:grid-cols-2 gap-8">
-                 <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 project-card">
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 project-card">
                     <h4 class="text-xl font-bold text-white mb-1">Barangay Profiling System</h4>
                     <p class="text-brand-400 text-sm mb-4 font-bold">Design Sub-Project Manager | ISPRMGT</p>
                     <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        Led UI/UX design, wireframes, and workflows. Assisted in database design, data structuring, and integration with dashboard analytics and automated resident reporting.
+                        Led UI/UX design, wireframes, and workflows. Assisted in database design, data structuring, and
+                        integration with dashboard analytics and automated resident reporting.
                     </p>
                     <div class="flex gap-2">
-                        <span class="text-xs font-bold text-slate-300 bg-slate-800 border border-slate-700 px-2 py-1 rounded">UI/UX</span>
-                        <span class="text-xs font-bold text-slate-300 bg-slate-800 border border-slate-700 px-2 py-1 rounded">DB Design</span>
+                        <span
+                            class="text-xs font-bold text-slate-300 bg-slate-800 border border-slate-700 px-2 py-1 rounded">UI/UX</span>
+                        <span
+                            class="text-xs font-bold text-slate-300 bg-slate-800 border border-slate-700 px-2 py-1 rounded">DB
+                            Design</span>
                     </div>
                 </div>
 
@@ -188,11 +285,14 @@
                     <h4 class="text-xl font-bold text-white mb-1">We Fish</h4>
                     <p class="text-brand-400 text-sm mb-4 font-bold">C# Windows Forms Game</p>
                     <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        Developed a fishing game featuring an in-game economy, bait management, points earning, and a robust market system for purchasing items.
+                        Developed a fishing game featuring an in-game economy, bait management, points earning, and a
+                        robust market system for purchasing items.
                     </p>
                     <div class="flex gap-2">
-                        <span class="text-xs font-bold text-slate-300 bg-slate-800 border border-slate-700 px-2 py-1 rounded">C#</span>
-                        <span class="text-xs font-bold text-slate-300 bg-slate-800 border border-slate-700 px-2 py-1 rounded">WinForms</span>
+                        <span
+                            class="text-xs font-bold text-slate-300 bg-slate-800 border border-slate-700 px-2 py-1 rounded">C#</span>
+                        <span
+                            class="text-xs font-bold text-slate-300 bg-slate-800 border border-slate-700 px-2 py-1 rounded">WinForms</span>
                     </div>
                 </div>
             </div>
@@ -210,40 +310,54 @@
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Skill Category -->
                 <div class="p-8 bg-slate-900 rounded-2xl border border-slate-800">
-                    <div class="w-12 h-12 bg-slate-800 text-brand-400 rounded-lg flex items-center justify-center mb-6 text-xl border border-slate-700">
+                    <div
+                        class="w-12 h-12 bg-slate-800 text-brand-400 rounded-lg flex items-center justify-center mb-6 text-xl border border-slate-700">
                         <i class="fas fa-code"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-4 text-white">Programming & DB</h3>
                     <ul class="space-y-3 text-slate-400 font-medium">
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> C#, Python, JavaScript</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> SQL, Entity Framework Core</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> HTML/CSS</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> C#,
+                            Python, JavaScript</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> SQL,
+                            Entity Framework Core</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i>
+                            HTML/CSS</li>
                     </ul>
                 </div>
 
                 <div class="p-8 bg-slate-900 rounded-2xl border border-slate-800">
-                    <div class="w-12 h-12 bg-slate-800 text-brand-400 rounded-lg flex items-center justify-center mb-6 text-xl border border-slate-700">
+                    <div
+                        class="w-12 h-12 bg-slate-800 text-brand-400 rounded-lg flex items-center justify-center mb-6 text-xl border border-slate-700">
                         <i class="fas fa-network-wired"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-4 text-white">Systems & Network</h3>
                     <ul class="space-y-3 text-slate-400 font-medium">
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> WinForms & System Dev</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> Frontend-Backend Integration</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> Cisco Packet Tracer & VPN</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> Basic Cybersecurity</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i>
+                            WinForms & System Dev</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i>
+                            Frontend-Backend Integration</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> Cisco
+                            Packet Tracer & VPN</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> Basic
+                            Cybersecurity</li>
                     </ul>
                 </div>
 
                 <div class="p-8 bg-slate-900 rounded-2xl border border-slate-800">
-                    <div class="w-12 h-12 bg-slate-800 text-brand-400 rounded-lg flex items-center justify-center mb-6 text-xl border border-slate-700">
+                    <div
+                        class="w-12 h-12 bg-slate-800 text-brand-400 rounded-lg flex items-center justify-center mb-6 text-xl border border-slate-700">
                         <i class="fas fa-chart-pie"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-4 text-white">Business & Analysis</h3>
                     <ul class="space-y-3 text-slate-400 font-medium">
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> Systems Analysis & Design</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> Business Process Mapping</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> UI/UX Design (Visual Studio)</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> Project Coordination & Docs</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i>
+                            Systems Analysis & Design</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i>
+                            Business Process Mapping</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i> UI/UX
+                            Design (Visual Studio)</li>
+                        <li class="flex items-start"><i class="fas fa-check text-brand-500 mt-1 mr-3 text-sm"></i>
+                            Project Coordination & Docs</li>
                     </ul>
                 </div>
             </div>
@@ -253,23 +367,29 @@
     <!-- Experience & Education Section -->
     <section id="experience" class="py-20 px-4 bg-slate-950 border-t border-slate-800/50">
         <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16">
-            
+
             <!-- Leadership -->
             <div>
                 <h2 class="text-3xl font-bold text-white mb-8 flex items-center gap-3">
                     <i class="fas fa-users text-brand-500"></i> Leadership & Experience
                 </h2>
-                
-                <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-800 before:to-transparent">
-                    
-                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-950 bg-brand-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+
+                <div
+                    class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-800 before:to-transparent">
+
+                    <div
+                        class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                        <div
+                            class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-950 bg-brand-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                             <i class="fas fa-briefcase text-sm"></i>
                         </div>
-                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-slate-900 p-5 rounded-xl border border-slate-800 hover:border-slate-700 transition">
+                        <div
+                            class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-slate-900 p-5 rounded-xl border border-slate-800 hover:border-slate-700 transition">
                             <div class="flex items-center justify-between mb-1">
                                 <div class="font-bold text-white">Chief Finance Officer</div>
-                                <div class="text-xs text-brand-400 font-bold bg-brand-500/10 px-2 py-1 rounded border border-brand-500/20">2025 - Present</div>
+                                <div
+                                    class="text-xs text-brand-400 font-bold bg-brand-500/10 px-2 py-1 rounded border border-brand-500/20">
+                                    2025 - Present</div>
                             </div>
                             <div class="text-sm text-slate-400 mb-3 font-medium">Developer Society Benilde</div>
                             <ul class="text-sm text-slate-400 space-y-1 list-disc list-inside">
@@ -279,16 +399,22 @@
                         </div>
                     </div>
 
-                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-950 bg-slate-800 text-slate-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                    <div
+                        class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                        <div
+                            class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-950 bg-slate-800 text-slate-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                             <i class="fas fa-network-wired text-sm"></i>
                         </div>
-                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-slate-900 p-5 rounded-xl border border-slate-800 hover:border-slate-700 transition">
+                        <div
+                            class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-slate-900 p-5 rounded-xl border border-slate-800 hover:border-slate-700 transition">
                             <div class="flex items-center justify-between mb-1">
                                 <div class="font-bold text-white">Associate</div>
-                                <div class="text-xs text-slate-400 font-bold bg-slate-800 px-2 py-1 rounded border border-slate-700">2023 - 2024</div>
+                                <div
+                                    class="text-xs text-slate-400 font-bold bg-slate-800 px-2 py-1 rounded border border-slate-700">
+                                    2023 - 2024</div>
                             </div>
-                            <div class="text-sm text-slate-400 mb-3 font-medium">Cisco Networking Academy Gateway Engineering UST</div>
+                            <div class="text-sm text-slate-400 mb-3 font-medium">Cisco Networking Academy Gateway
+                                Engineering UST</div>
                             <ul class="text-sm text-slate-400 space-y-1 list-disc list-inside">
                                 <li>Handled seminars and onsite events</li>
                                 <li>Project head for select events</li>
@@ -296,14 +422,19 @@
                         </div>
                     </div>
 
-                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-950 bg-slate-800 text-slate-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                    <div
+                        class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                        <div
+                            class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-950 bg-slate-800 text-slate-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                             <i class="fas fa-user-graduate text-sm"></i>
                         </div>
-                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-slate-900 p-5 rounded-xl border border-slate-800 hover:border-slate-700 transition">
+                        <div
+                            class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-slate-900 p-5 rounded-xl border border-slate-800 hover:border-slate-700 transition">
                             <div class="flex items-center justify-between mb-1">
                                 <div class="font-bold text-white">12-STEM Representative</div>
-                                <div class="text-xs text-slate-400 font-bold bg-slate-800 px-2 py-1 rounded border border-slate-700">2021 - 2022</div>
+                                <div
+                                    class="text-xs text-slate-400 font-bold bg-slate-800 px-2 py-1 rounded border border-slate-700">
+                                    2021 - 2022</div>
                             </div>
                             <div class="text-sm text-slate-400 mb-3 font-medium">PATTS Senior High School Council</div>
                             <ul class="text-sm text-slate-400 space-y-1 list-disc list-inside">
@@ -321,15 +452,19 @@
                 <h2 class="text-3xl font-bold text-white mb-8 flex items-center gap-3">
                     <i class="fas fa-graduation-cap text-brand-500"></i> Education
                 </h2>
-                
+
                 <div class="space-y-6">
-                    <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 border-l-4 border-l-brand-500 relative">
+                    <div
+                        class="bg-slate-900 p-8 rounded-2xl border border-slate-800 border-l-4 border-l-brand-500 relative">
                         <div class="flex justify-between items-start mb-2">
                             <h3 class="text-xl font-bold text-white pr-4">De La Salle College of Saint Benilde</h3>
-                            <span class="bg-brand-500/10 text-brand-400 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap border border-brand-500/20">2024 - Present</span>
+                            <span
+                                class="bg-brand-500/10 text-brand-400 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap border border-brand-500/20">2024
+                                - Present</span>
                         </div>
                         <p class="text-slate-400 font-medium mb-4">Bachelor of Science in Information Systems</p>
-                        <div class="inline-flex items-center gap-2 bg-yellow-500/10 text-yellow-500 px-3 py-1.5 rounded-lg text-sm font-bold border border-yellow-500/20">
+                        <div
+                            class="inline-flex items-center gap-2 bg-yellow-500/10 text-yellow-500 px-3 py-1.5 rounded-lg text-sm font-bold border border-yellow-500/20">
                             <i class="fas fa-award"></i> Dean's Lister
                         </div>
                     </div>
@@ -337,7 +472,9 @@
                     <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800">
                         <div class="flex justify-between items-start mb-2">
                             <h3 class="text-xl font-bold text-white pr-4">University of Santo Tomas</h3>
-                            <span class="bg-slate-800 text-slate-400 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap border border-slate-700">2022 - 2024</span>
+                            <span
+                                class="bg-slate-800 text-slate-400 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap border border-slate-700">2022
+                                - 2024</span>
                         </div>
                         <p class="text-slate-400 font-medium">Bachelor of Science in Electronics Engineering</p>
                     </div>
@@ -352,8 +489,12 @@
         <div class="max-w-4xl mx-auto flex flex-col items-center">
             <h2 class="text-2xl font-bold text-white mb-6">Philip Andrei D. Teves</h2>
             <div class="flex gap-6 mb-8">
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=philipteves2004@gmail.com" target="_blank" class="hover:text-brand-400 transition text-2xl" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                <a href="https://www.linkedin.com/in/philipt38" target="_blank" class="hover:text-brand-400 transition text-2xl" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=philipteves2004@gmail.com" target="_blank"
+                    class="hover:text-brand-400 transition text-2xl" aria-label="Email"><i
+                        class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/philipt38" target="_blank"
+                    class="hover:text-brand-400 transition text-2xl" aria-label="LinkedIn"><i
+                        class="fab fa-linkedin"></i></a>
             </div>
             <p class="text-sm mb-2">
                 Bacoor City, Cavite • +63 9292529119
@@ -364,5 +505,127 @@
         </div>
     </footer>
 
+    <!-- Secret Letter Modal -->
+    <div id="secret-letter-modal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md"
+        role="dialog" aria-modal="true" aria-labelledby="secret-letter-title">
+        <div id="secret-letter-card"
+            class="letter-paper relative w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-2xl border border-amber-900/15 shadow-2xl shadow-black/60 p-7 sm:p-10 text-stone-800">
+            <!-- Close button -->
+            <button id="secret-letter-close" type="button" aria-label="Close letter"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full text-stone-500 hover:text-rose-600 hover:bg-rose-500/10 transition flex items-center justify-center cursor-pointer">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+
+            <!-- Wax-seal style icon -->
+            <div class="flex flex-col items-center text-center mb-6">
+                <div
+                    class="w-12 h-12 rounded-full bg-rose-700 text-rose-50 shadow-md shadow-rose-900/30 flex items-center justify-center mb-3">
+                    <i class="fas fa-heart text-base"></i>
+                </div>
+                <span class="text-xs uppercase tracking-[0.22em] text-rose-700/80 font-semibold">You found the secret
+                    note</span>
+                <div class="mt-2 h-px w-16 bg-rose-300/80"></div>
+            </div>
+
+            <!-- EDIT YOUR LETTER CONTENT BELOW -->
+            <div class="letter-font space-y-4 text-[15px] sm:text-base leading-relaxed text-stone-700">
+                <p id="secret-letter-title" class="text-stone-900 font-semibold text-lg">
+                    Hi Babu!
+                </p>
+
+                <p>
+                    Happy new year my love! I wish for us a loving, caring, understanding successful, and blissful year.
+                    Sana hindi pa ito ang una't huli nating pag cecelebrate ng bagong taon. Thank you for making me feel
+                    so loved, thank you for trying and slowly being your best version for me. I know we've been thru a
+                    lot this year and I wish for us to grow and get past that traumatic past for the both of us
+                    together. Thank you for always for understanding me even tho andalas q rin mag tampo HAHAHAHA. thank
+                    you for being my best friend and lover at the same time, sana ganito nalang lagi at wala nang mag
+                    bago pa satin. I know we've been thru many difficulties and pagtatampuhan these past few months but
+                    I just want to let you know that I appreciate you always babu. Salamat at nagin malaking bahagi ka
+                    ng 2026 ko, sana hanggang dulo ikaw parin ang makasama ko sa pag celebrate ng mga bagong taon.
+                </p>
+
+                <p>
+                    I hope we get to make more memories this year, more dates, more laughs, more random kwentos, more
+                    lambing, and more moments na tayo lang. I want to experience more things with you, celebrate your
+                    achievements, support you through your struggles, and be there for you whenever you need someone. I
+                    want to see you grow and achieve everything you've been working hard for, and I hope you know that
+                    I'll always be proud of you no matter how big or small your achievements are.
+                </p>
+
+                <p>
+                    And babu, I hope you never doubt how much you mean to me. Kahit minsan makulit ako, madrama, or ang
+                    dalas mag tampo, please know na mahal na mahal kita and I never want you to feel otherwise. I'm also
+                    willing to work on myself and become a better partner for you because I know you deserve that too. I
+                    don't expect us to be perfect, I just want us to keep trying and never give up on what we're
+                    building together.
+                </p>
+
+                <p>
+                    I love you so much babu! and happy new year ulit!!! &lt;3
+                </p>
+
+                <div class="pt-4">
+                    <p class="signature-font text-3xl text-rose-800 mt-1">Philip</p>
+                </div>
+            </div>
+            <!-- END OF LETTER CONTENT -->
+
+            <div class="mt-8 pt-5 border-t border-stone-300/60 flex justify-end">
+                <button id="secret-letter-done" type="button"
+                    class="px-5 py-2 rounded-full text-sm font-semibold text-rose-800 bg-rose-100 hover:bg-rose-200/80 border border-rose-200 transition cursor-pointer">
+                    Fold letter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+            (function () {
+                const openBtn = document.getElementById('secret-letter-btn');
+                const modal = document.getElementById('secret-letter-modal');
+                const closeBtn = document.getElementById('secret-letter-close');
+                const doneBtn = document.getElementById('secret-letter-done');
+
+                function openLetter() {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    document.body.classList.add('overflow-hidden');
+                    requestAnimationFrame(() => {
+                        modal.classList.add('is-open');
+                        closeBtn.focus();
+                    });
+                }
+
+                function closeLetter() {
+                    modal.classList.remove('is-open');
+                    document.body.classList.remove('overflow-hidden');
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                        openBtn.focus();
+                    }, 300);
+                }
+
+                openBtn.addEventListener('click', openLetter);
+                closeBtn.addEventListener('click', closeLetter);
+                doneBtn.addEventListener('click', closeLetter);
+
+                modal.addEventListener('click', (event) => {
+                    if (event.target === modal) {
+                        closeLetter();
+                    }
+                });
+
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+                        closeLetter();
+                    }
+                });
+            })();
+    </script>
+
 </body>
+
 </html>
